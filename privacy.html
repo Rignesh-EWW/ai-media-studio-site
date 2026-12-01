@@ -14,25 +14,27 @@
 </header>
 <main>
   <h1>Privacy policy</h1>
-  <p class="date">Last updated: 30 November 2026</p>
+  <p class="date">Last updated: 1 December 2026</p>
   <p>This policy explains how AI Media Studio ("the app") handles the data of people who connect a YouTube channel to it. The app is operated by Rignesh Sarvaliya ("we"), who is responsible for that data. You can contact us at <a href="mailto:thedailybuildai@gmail.com">thedailybuildai@gmail.com</a>.</p>
   <div class="note">
     <p>The app uses YouTube API Services. Google's handling of your data is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. By connecting a YouTube channel, you also agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
   </div>
 
   <h2>Data we access, and why</h2>
-  <p>When you connect a channel, Google asks you to allow two permissions. We use them only for these purposes:</p>
+  <p>When you connect a channel, Google asks you to allow two permissions, and a third one only if you choose to share YouTube Analytics. We use them only for these purposes:</p>
   <ul>
     <li><strong>Upload permission (youtube.upload):</strong> to upload videos to your channel, with their title, description, tags and settings, and to set their thumbnails.</li>
     <li><strong>Read-only permission (youtube.readonly):</strong> to read your channel's name, handle and ID; to read the views, likes, number of comments and visibility of videos published with the app; and to look up the titles and view counts of popular public videos, which helps us find topics.</li>
+    <li><strong>Analytics permission (yt-analytics.readonly), optional:</strong> to read YouTube Analytics for the videos published with the app: views, engaged views, watch time, average view duration, average percentage viewed, where the views came from, and the YouTube search terms that led to them. We read these numbers for the first 7 days after each video is published, and use them to see how viewers find and watch the videos and to plan better ones. The app does not read revenue, or the age, gender or location of viewers. You can connect a channel without this permission.</li>
   </ul>
-  <p>Google's read-only permission allows wider access than this, but the app uses it only for the purposes above. It does not read your Google password or the text of comments, and it does not delete videos.</p>
+  <p>Google's read-only permissions allow wider access than this, but the app uses them only for the purposes above. It does not read your Google password or the text of comments, and it does not delete videos.</p>
 
   <h2>Data we store</h2>
   <ul>
     <li><strong>Sign-in tokens from Google,</strong> which let the app use the permissions you allowed until they expire or you remove its access.</li>
     <li><strong>Channel details:</strong> its name, handle and ID, the brand it is linked to, and when it was connected.</li>
-    <li><strong>Video records:</strong> the videos made for your channel, their publishing details, links and YouTube video IDs, and the statistics listed above. We use the statistics to create performance reports and suggestions.</li>
+    <li><strong>Video records:</strong> the videos made for your channel, their publishing details, links and YouTube video IDs, and the statistics listed above. We use the statistics to create performance reports and suggestions. This includes keeping a video's views, likes and number of comments from when it was about 1, 3 and 7 days old, and comparing the videos of the same channel, also in tests of two versions.</li>
+    <li><strong>YouTube Analytics data</strong>, only if you allowed the optional permission: the numbers and search terms listed above, for each channel separately. We do not combine them across channels.</li>
     <li><strong>Activity records,</strong> such as when a channel was connected or a video was published.</li>
     <li><strong>Trending topics:</strong> titles and view counts of popular public videos, and keywords taken from those titles. This file is replaced each time trends are refreshed.</li>
   </ul>
@@ -40,10 +42,10 @@
 
   <h2>Who can see or receive it</h2>
   <ul>
-    <li><strong>The studio team:</strong> people we have given an account can see channel names, video records, statistics and activity. The app does not show them sign-in tokens.</li>
+    <li><strong>The studio team:</strong> people we have given an account can see channel names, video records, statistics and activity. The app shows YouTube Analytics data only to the studio's admins. It does not show sign-in tokens to anyone.</li>
     <li><strong>Google and YouTube:</strong> receive the requests, videos and video details needed to provide the features above.</li>
-    <li><strong>Anthropic (Claude):</strong> we use Claude to help make videos, review them, and run and maintain the app. While doing this, Claude can process channel details, video and activity records, and YouTube statistics. Automated checks may use a saved sign-in to test a connection, and are designed not to show its tokens to Claude. Anthropic handles data under the terms and <a href="https://www.anthropic.com/legal/privacy">privacy policy</a> that apply to our Claude account.</li>
-    <li><strong>vidIQ:</strong> when we ask for title ideas, vidIQ receives the video's planned title and description. When we research topics, it receives our search words. The app does not send it your sign-in tokens or the YouTube statistics it collects. vidIQ handles this data under its own <a href="https://vidiq.com/privacy/">privacy policy</a>. Connecting a channel to vidIQ is separate, and needs its own permission.</li>
+    <li><strong>Anthropic (Claude):</strong> we use Claude to help make videos, review them, and run and maintain the app. While doing this, Claude can process channel details, video and activity records, and YouTube statistics. If you allowed the optional permission, the AI agents that help plan and write videos receive only totals and averages of the YouTube Analytics numbers, not the search terms. Claude can process the stored numbers and search terms only when we use it to maintain the app or to answer our questions about a channel's results. Automated checks may use a saved sign-in to test a connection, and are designed not to show its tokens to Claude. Anthropic handles data under the terms and <a href="https://www.anthropic.com/legal/privacy">privacy policy</a> that apply to our Claude account.</li>
+    <li><strong>vidIQ:</strong> when we ask for title ideas, vidIQ receives the video's planned title and description. When we research topics, it receives our search words. The app does not send it your sign-in tokens or the YouTube statistics and Analytics data it collects. vidIQ handles this data under its own <a href="https://vidiq.com/privacy/">privacy policy</a>. Connecting a channel to vidIQ is separate, and needs its own permission.</li>
   </ul>
   <p>We may also disclose data if the law requires it. These companies may process data in countries other than yours.</p>
   <p>We do not sell data from Google or YouTube, use it for advertising, or use it to train general AI models. We do not allow others to use it to train general AI models.</p>
@@ -52,12 +54,13 @@
   <h2>How long we keep it</h2>
   <ul>
     <li>We keep sign-in tokens and channel details until they are replaced, or deleted as described below.</li>
-    <li>While a channel is connected, we refresh its saved video statistics regularly. We delete any YouTube API data that we have not been able to refresh for 30 days.</li>
+    <li>While a channel is connected, we refresh its saved video statistics regularly. We delete any YouTube API data for a video once we have not been able to refresh its statistics for 30 days, including its earlier numbers. If YouTube tells us that a video no longer exists, we delete its statistics at the next update. This also removes the numbers from test results when they can no longer be matched to any saved video.</li>
+    <li>We refresh YouTube Analytics data at least every 30 days while you allow the optional permission. We delete it if we cannot refresh it for 30 days. We also delete it at the next update if the video no longer exists, or if the channel is connected again without this permission.</li>
     <li>We keep the video files we made, and records that do not contain YouTube API data, for as long as we need them to run the studio.</li>
   </ul>
 
   <h2>How to remove access and delete your data</h2>
-  <p><strong>To remove the app's access,</strong> open your <a href="https://myaccount.google.com/connections">Google Account connections</a>, select AI Media Studio, and remove its access. You can also use Google's <a href="https://security.google.com/settings/security/permissions">security settings page</a>. This stops the app from using your YouTube account, but does not delete data we have already saved, or videos already on YouTube.</p>
+  <p><strong>To remove the app's access,</strong> open your <a href="https://myaccount.google.com/connections">Google Account connections</a>, select AI Media Studio, and remove its access. You can also use Google's <a href="https://security.google.com/settings/security/permissions">security settings page</a>. To stop sharing only YouTube Analytics, ask us to connect your channel again without that permission. Removing the app's access stops it from using your YouTube account, but does not delete data we have already saved, or videos already on YouTube.</p>
   <p><strong>To have your saved data deleted,</strong> email <a href="mailto:thedailybuildai@gmail.com">thedailybuildai@gmail.com</a> with your channel's name or link. We may ask you to confirm that you own the channel. We will delete your sign-in tokens and the YouTube data we store within 7 days of your request. If you remove the app's access without emailing us, we will delete them within 30 days.</p>
   <p>You can also use that address to ask for a copy of your data, correct it, or object to how we use it. Depending on where you live, you may have other rights, including the right to complain to your local data protection authority.</p>
 
